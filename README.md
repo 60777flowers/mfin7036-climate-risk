@@ -14,14 +14,19 @@ This repository is the working repo for our MFIN7036 group project and blog. It 
 ├── .gitignore
 ├── docs/
 │   └── index.html              # placeholder for the static project site
-└── draft/                      # legacy starting materials (to be refactored)
+└── draft/                      # legacy starting materials and references
     ├── 28069.pdf
     ├── 数据汇总.zip
     ├── 带控制变量的回归数据.xlsx
     ├── Fund_EVL_MainInfo.xlsx
     ├── 面板数据回归_带控制变量.ipynb
     ├── 异质性检验-面板数据回归_带控制变量.ipynb
-    └── 异质性检验补充实验-主动份额.ipynb
+    ├── 异质性检验补充实验-主动份额.ipynb
+    ├── tools/
+    │   └── annualreport_tools/ # Chinese annual-report crawler / TXT / keyword-count scripts
+    └── reference/
+        ├── README.md
+        └── sautner2023/        # selected Sautner et al. (2023) English replication code + bigrams
 ```
 
 ## Project idea
@@ -71,6 +76,8 @@ Known data/format issues in the legacy draft:
 | `draft/面板数据回归_带控制变量.ipynb` | Baseline panel regression notebook |
 | `draft/异质性检验-面板数据回归_带控制变量.ipynb` | Heterogeneity (structured vs. non-structured funds) notebook |
 | `draft/异质性检验补充实验-主动份额.ipynb` | Supplementary active-share experiment (missing two input files; not in the paper tables) |
+| `draft/tools/annualreport_tools/` | Chinese annual-report crawler, PDF-to-TXT converter, and `jieba` keyword-count scripts (reference for the text pipeline) |
+| `draft/reference/sautner2023/` | Selected Sautner et al. (2023) English climate-exposure replication code, README, bigram lists, and small pseudo-data examples |
 
 ## Environment
 
