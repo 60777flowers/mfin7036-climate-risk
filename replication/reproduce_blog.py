@@ -362,7 +362,7 @@ def make_funnel_figure() -> None:
             color=NAVY,
         )
     ax.set_title(
-        "Sample construction: 1,640 funds → 2,799 fund-year observations",
+        "Sample construction: from 18,040 to 2,799 fund-year observations",
         loc="left",
         fontsize=12,
         color=NAVY,
@@ -396,7 +396,7 @@ def make_trend_figure() -> None:
         linewidth=2.2,
         marker="o",
         markersize=3.5,
-        label="Overall (sum of components)",
+        label="Overall measure",
     )
     ax.set_xlabel("Year")
     ax.set_ylabel("Mean fund-level climate attention (share of words)")

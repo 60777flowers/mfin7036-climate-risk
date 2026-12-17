@@ -63,7 +63,7 @@ def load_attention(kind):
 
 Read as code, this is a small function. Read as a lesson, it is the difference between a sample of 2,799 rows and a silent join against 22 empty columns.
 
-**Infinite values and missing controls.** Some log-size and fee observations are `inf` or `-inf`—the usual result of taking logs upstream of zero denominators. We replace these with missing values before applying the complete-case filter. Figure 2 shows the funnel: 18,040 raw rows, 3,213 rows with an observed Carhart alpha, 2,805 rows with both alpha and controls, and 2,799 rows after merging fund attention. The final panel contains 437 funds. The published tables use 435 funds and 2,801 fund-year observations, so our reconstruction differs by two funds and two observations. We report the gap rather than tuning the sample to close it; the available processed panel is evidently a different vintage.
+**Infinite values and missing controls.** Some log-size and fee observations are `inf` or `-inf`, consistent with log transformations applied upstream to non-positive values. We replace these with missing values before applying the complete-case filter. Figure 2 shows the funnel: 18,040 raw rows, 3,213 rows with an observed Carhart alpha, 2,805 rows with both alpha and controls, and 2,799 rows after merging fund attention. The final panel contains 437 funds. The published tables use 435 funds and 2,801 fund-year observations, so our reconstruction differs by two funds and two observations. We report the gap rather than tuning the sample to close it; the available processed panel is evidently a different vintage.
 
 ![Sample construction funnel]({static}/images/ClimateAlpha_01_sample-funnel.png)
 
