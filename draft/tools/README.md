@@ -1,7 +1,5 @@
 # Annual Report Tools (Reference)
 
-Copied from `D:\大三上\论文投稿\Data\Annualreport_tools-main` for reference.
-
 These are **Chinese-language** annual-report tools:
 
 - `1.年报链接抓取.py` — crawl annual-report links from CNINFO

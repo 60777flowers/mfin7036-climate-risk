@@ -1,10 +1,10 @@
 # Reference Materials
 
-This folder contains selected reference materials copied from `D:\大三上\论文投稿` for the English-text extension phase.
+This folder contains selected reference materials for the English-text extension phase.
 
 ## `sautner2023/`
 
-Selected files from the replication package of Sautner, van Lent, Vilkov & Zhang (2023), *Firm-Level Climate Change Exposure* (Journal of Finance):
+Selected files from the data and code package of Sautner, van Lent, Vilkov & Zhang (2023), *Firm-Level Climate Change Exposure* (Journal of Finance):
 
 - `README.pdf`
 - Stata / Python / MATLAB replication code (`.do`, `.py`, `.m`)

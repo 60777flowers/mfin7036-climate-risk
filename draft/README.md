@@ -1,5 +1,5 @@
-# Draft Materials (Legacy)
+# Draft Materials
 
-This folder keeps the starting materials used for the midterm checkpoint: the source paper, processed data, and initial notebooks.
+This folder keeps the starting materials: the source paper, processed data, and initial notebooks, together with the annual-report tools and selected Sautner et al. (2023) reference files under `tools/` and `reference/`. The final project will be organized into a clean structure (scripts, notebooks, data documentation, and blog assets).
 
-They are kept intact for now so the Chinese-market replication remains runnable. The final project will be reorganized into a clean structure (scripts, notebooks, data documentation, and blog assets).
+The data used in the blog analysis are available from the public data repository: https://github.com/60777flowers/Chinese-Market-Climate-Risk-Attention---Data
