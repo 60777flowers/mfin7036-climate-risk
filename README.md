@@ -5,6 +5,8 @@
 
 This repository is the working repo for our MFIN7036 group project and blog. It currently contains the starting point: a replication of the Chinese-market results from Yang & An (2026), *The Impact of Climate Risk Attention on Excess Returns of Actively Managed Funds*. For the final course project we will rebuild the text-based climate-risk measure on **English-language text**, as required by the course, and complete the blog posts, report, slides, and reproducible code.
 
+Our first midterm blog post is drafted in [`blog/`](blog/ClimateAlpha_01_reading-climate-risk-in-chinese-annual-reports.md) (figures in `blog/images/`), and the replication it discusses can be rerun with `python replication/reproduce_blog.py`. The Markdown file and images are ready to copy into the course blog's `content/` folder for Pelican preview and email submission.
+
 ## Repository layout
 
 ```text
@@ -14,6 +16,12 @@ This repository is the working repo for our MFIN7036 group project and blog. It 
 ├── .gitignore
 ├── docs/
 │   └── index.html              # placeholder for the static project site
+├── blog/
+│   ├── ClimateAlpha_01_reading-climate-risk-in-chinese-annual-reports.md
+│   └── images/                 # blog figures (course blog naming)
+├── replication/
+│   ├── reproduce_blog.py       # one-command reproduction of blog tables/figures
+│   └── output/                 # generated CSVs/JSON (safe to delete)
 └── draft/                      # legacy starting materials and references
     ├── 28069.pdf
     ├── 数据汇总.zip
