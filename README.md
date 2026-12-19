@@ -4,10 +4,11 @@
 
 This repository is the working repo for our MFIN7036 group project and blog. The first
 blog post, [`blog/ClimateAlpha_01_mapping-climate-risk-from-annual-reports-to-fund-portfolios.md`](blog/ClimateAlpha_01_mapping-climate-risk-from-annual-reports-to-fund-portfolios.md),
-documents the first stage: identifying climate-risk language in Chinese annual reports
-with an existing climate-risk dictionary, and analysing how the resulting firm-level
-signal maps to actively managed equity funds. The final course project moves to
-**English-language text**, as required by the course.
+documents the text-identification and panel-cleaning stage on the Chinese pilot. The
+second blog post draft, [`blog/ClimateAlpha_02_inference-weights-and-english-migration.md`](blog/ClimateAlpha_02_inference-weights-and-english-migration.md),
+covers econometric inference, holdings-weight diagnostics, and the upcoming migration to
+**English-language text** for the final course project. See [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)
+for the group's internal milestones and split plan.
 
 The data used in the analysis are published by Yang and An (2026) at
 `https://github.com/60777flowers/Chinese-Market-Climate-Risk-Attention---Data`; that
@@ -25,11 +26,13 @@ reads that data bundle and regenerates the blog's tables and figures.
 ├── .gitignore
 ├── blog/
 │   ├── ClimateAlpha_01_mapping-climate-risk-from-annual-reports-to-fund-portfolios.md
+│   ├── ClimateAlpha_02_inference-weights-and-english-migration.md   # Jan 17 draft
 │   └── images/                 # blog figures (course blog naming)
 ├── analysis/
 │   ├── blog_analysis.py        # climate-risk identification and fund analysis
 │   └── output/                 # generated CSVs/JSON
 ├── docs/
+│   ├── PROJECT_PLAN.md         # internal collaboration & milestone plan
 │   └── index.html              # placeholder for the static project site
 └── draft/                      # starting materials and references
     ├── 28069.pdf

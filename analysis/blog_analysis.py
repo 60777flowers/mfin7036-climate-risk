@@ -1,6 +1,7 @@
 #!/usr/bin/env python
-"""Climate-risk identification and fund-performance analysis for the first
-ClimateAlpha blog post.
+"""Climate-risk identification and fund-performance analysis for the
+ClimateAlpha blog series (Blog 01 pipeline figures and Blog 02 inference and
+holdings-diagnostic figures).
 
 The script starts from the data bundle published with Yang, K. and An, X.
 (2026), *The Impact of Climate Risk Attention on Excess Returns of Actively
@@ -13,7 +14,7 @@ It does four things:
 2. merges them with the fund-year performance panel;
 3. estimates the two-way fixed-effects regressions of annual Carhart alpha on
    attention;
-4. writes the tables and figures used in the blog post.
+4. writes the tables and figures used in the blog posts.
 
 Run with:
 
@@ -373,7 +374,7 @@ def make_inference_figure(results: pd.DataFrame) -> None:
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(IMG_DIR / "ClimateAlpha_01_inference.png", dpi=220, bbox_inches="tight")
+    fig.savefig(IMG_DIR / "ClimateAlpha_02_inference.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -401,7 +402,7 @@ def make_holdings_figure() -> None:
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(IMG_DIR / "ClimateAlpha_01_aggregation-check.png", dpi=220, bbox_inches="tight")
+    fig.savefig(IMG_DIR / "ClimateAlpha_02_aggregation-check.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
 
