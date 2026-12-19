@@ -88,9 +88,9 @@ def resolve_data_dir() -> Path:
 def load_attention(kind: str, years=range(2013, 2024)) -> pd.DataFrame:
     """Reduce a fund-level attention workbook to long format.
 
-    The workbooks store every year twice: an empty numeric block and a populated
-    text block.  For each year we keep the copy with the most non-missing
-    observations, then melt to (Code, Year, CCE).
+    The workbooks store every year twice: an empty block and a populated block.
+    For each year we keep the copy with the most non-missing observations, then
+    melt to (Code, Year, CCE).
     """
     raw = pd.read_excel(DATA_DIR / f"Fund_Disclosure_Rate_{kind}.xlsx")
     selected: dict[int, str] = {}
@@ -187,6 +187,11 @@ def save_results() -> dict:
                 "stage": "Rows with complete alpha and controls",
                 "rows": len(panel.dropna()),
                 "funds": panel["Code"].nunique(),
+            },
+            {
+                "stage": "Merged with fund attention",
+                "rows": int(results["n_obs"].iloc[0]),
+                "funds": int(results["n_funds"].iloc[0]),
             },
         ]
     )
@@ -287,16 +292,20 @@ def make_pipeline_figure() -> None:
 
 def make_funnel_figure() -> None:
     funnel = pd.read_csv(OUT_DIR / "sample_funnel.csv")
-    labels = ["Raw fund-year panel", "Complete alpha + controls"]
+    labels = [
+        "Raw fund-year panel",
+        "Complete alpha + controls",
+        "Merged with fund attention",
+    ]
     values = funnel["rows"].tolist()
     funds = funnel["funds"].tolist()
-    fig, ax = plt.subplots(figsize=(8.8, 3.6))
+    fig, ax = plt.subplots(figsize=(8.8, 3.9))
     y = np.arange(len(labels))
-    bars = ax.barh(y, values, color=[BLUE, NAVY], height=0.5)
+    bars = ax.barh(y, values, color=[BLUE, BLUE, NAVY], height=0.52)
     ax.set_yticks(y, labels)
     ax.invert_yaxis()
     ax.set_xlabel("Fund-year observations")
-    ax.set_xlim(0, max(values) * 1.16)
+    ax.set_xlim(0, max(values) * 1.18)
     ax.grid(axis="x", color="#dddddd", linewidth=0.7)
     ax.set_axisbelow(True)
     for bar, value, fund in zip(bars, values, funds):

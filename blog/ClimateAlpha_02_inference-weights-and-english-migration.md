@@ -12,44 +12,49 @@ By Group "ClimateAlpha"
 
 ## Attention and Carhart alpha
 
-Taking the cleaned 2,799-observation panel from our first post, we estimate a two-way fixed-effects model:
+Taking the cleaned 2,799-observation panel after merging attention from our first post (2,805 observations before the merge), we estimate a two-way fixed-effects model:
 
 - dependent variable: annual Carhart four-factor alpha, in percentage points;
 - explanatory variable: fund-level attention to one risk category, as a share of words;
 - controls: log fund size and a historical-performance proxy;
 - fixed effects: fund and year.
 
-Table 1 reports our estimates alongside the values in Yang and An (2026). The full sample is 2,799 fund-year observations across 437 funds. The pattern is the one the literature describes: acute physical attention carries the strongest positive coefficient (24.54), transition attention is positive but smaller (2.72), and chronic physical attention is indistinguishable from zero (7.66, t = 0.77).
+Table 1 reports our estimates alongside the values in Yang and An (2026), together with both default and fund-clustered t-statistics. The full sample is 2,799 fund-year observations across 437 funds. The pattern is the one the literature describes: acute physical attention carries the strongest positive coefficient (24.54), transition attention is positive but smaller (2.72), and chronic physical attention is indistinguishable from zero (7.66, t = 0.77).
 
-| Risk type | Our coefficient | Our t | Yang & An (2026) coefficient | Their t |
-|---|---:|---:|---:|---:|
-| Overall | 2.709 | 2.74 | 2.734 | 2.77 |
-| Acute physical | 24.538 | 3.33 | 24.675 | 3.34 |
-| Chronic physical | 7.662 | 0.77 | 7.678 | 0.77 |
-| Transition | 2.719 | 2.55 | 2.746 | 2.58 |
+| Risk type | Our coef. | Default t | Clustered t | Yang & An (2026) coef. | Their t |
+|---|---:|---:|---:|---:|---:|
+| Overall | 2.709 | 2.74*** | 1.76* | 2.734 | 2.77 |
+| Acute physical | 24.538 | 3.33*** | 3.03*** | 24.675 | 3.34 |
+| Chronic physical | 7.662 | 0.77 | 0.69 | 7.678 | 0.77 |
+| Transition | 2.719 | 2.55** | 1.61 | 2.746 | 2.58 |
 
-*Table 1. Two-way fixed-effects estimates. N = 2,799 in every column; controls are log size and the historical-performance proxy. Standard errors are the default ones.*
+*Table 1. Two-way fixed-effects estimates with log size and the historical-performance proxy as controls. Our N = 2,799 reflects two fund-years without a matched attention observation; the published sample in Yang & An (2026) is N = 2,801. Significance for our t-statistics: \* p < 0.10, \*\* p < 0.05, \*\*\* p < 0.01.*
 
-The regression snippet is short enough to run from the public data bundle:
+The regression snippet below is self-contained and runs directly from the public data bundle by reading the acute-risk workbook into long format (the full multi-workbook loader is in `load_attention` inside `analysis/blog_analysis.py`):
 
 ```python
 import pandas as pd
 from linearmodels.panel import PanelOLS
 
-panel = pd.read_csv("analysis_data/fund_year_panel.csv")
-attention = pd.read_csv("analysis_data/fund_attention_long.csv")  # built from workbook
-sample = panel.merge(attention[attention["kind"] == "acute"], on=["Code", "Year"])
-sample = sample.set_index(["Code", "Year"])
+raw = pd.read_excel("Fund_Disclosure_Rate_acute.xlsx")
+cols = {y: max([c for c in raw.columns if str(c) == str(y)], key=lambda c: raw[c].notna().sum())
+        for y in range(2013, 2024)}
+attention = (raw[["Code", *cols.values()]].rename(columns={v: k for k, v in cols.items()})
+             .melt(id_vars="Code", var_name="Year", value_name="CCE"))
+attention["CCE"] = pd.to_numeric(attention["CCE"], errors="coerce")
+
+panel = pd.read_csv("analysis_data/fund_year_panel.csv", dtype={"Code": str})
+sample = panel.merge(attention.dropna(subset=["CCE"]), on=["Code", "Year"]).set_index(["Code", "Year"])
 fit = PanelOLS(sample["Carhart_Alpha"], sample[["CCE", "Size", "AlphaRnk"]],
-               entity_effects=True, time_effects=True).fit()
-print(round(fit.params["CCE"], 2))   # 24.54
+               entity_effects=True, time_effects=True).fit(cov_type="clustered", cluster_entity=True)
+print(round(fit.params["CCE"], 2), round(fit.tstats["CCE"], 2))   # 24.54  3.03
 ```
 
 ## Inference is part of the result
 
 The default `PanelOLS` covariance assumes independent errors. With 437 funds and up to 11 annual observations per fund, a fund's unobserved manager skill, style, and market exposure persist, so residuals are likely correlated within a fund. We therefore cluster the standard errors by fund. This check changes how confidently we can tell the story.
 
-The acute result survives: its t-statistic falls from 3.33 to 3.03 (p = 0.002). Overall attention falls from t = 2.74 to 1.76 (p = 0.078) and transition attention from 2.55 to 1.61 (p = 0.107); chronic attention remains insignificant. In economic terms, a one-standard-deviation increase in acute attention—0.58 percentage points—is associated with about 0.14 percentage points of higher annual Carhart alpha, and the clustered 95% confidence interval excludes zero. For overall and transition attention, the confidence intervals include zero once the standard errors are clustered. Figure 1 shows both the economic magnitude and the change in precision.
+The acute result survives: its t-statistic falls from 3.33 to 3.03 (p = 0.002). Overall attention falls from t = 2.74 to 1.76 (p = 0.078), transition attention from 2.55 to 1.61 (p = 0.107), and chronic attention from 0.77 to 0.69 (p = 0.492). In economic terms, a one-standard-deviation increase in acute attention—0.58 percentage points—is associated with about 0.14 percentage points of higher annual Carhart alpha, and the clustered 95% confidence interval excludes zero. For overall and transition attention, the confidence intervals include zero once the standard errors are clustered. Figure 1 shows both the economic magnitude and the change in precision.
 
 ![Economic magnitude and inference sensitivity]({static}/images/ClimateAlpha_02_inference.png)
 
@@ -65,7 +70,7 @@ The fund-level attention variable is not directly observed: it is a holdings-wei
 
 *Figure 2. Fund-level attention versus an equal-weighted reconstruction from the top-ten holdings and firm-level scores. The dashed line is the 45-degree line.*
 
-The two measures are positively related (Pearson correlation 0.63 across 5,612 fund-years), but the equal-weighted reconstruction is systematically higher—it gives a U-shaped cloud above the 45-degree line for most funds—because the equal-weighted average overweights small positions relative to the value-weighted fund measure. This is not an alternative measure we would put in a regression; it is evidence that the aggregation weights matter. (A regression using the equal-weighted measure gives a positive overall coefficient of 2.08, t = 3.12 with fund-clustered standard errors, so the direction of the economic relationship survives, but the level does not.) The comparison makes a clear design point for the English phase: store the holdings weights, the stock-to-firm mapping, and the firm-year score together, and write the aggregation code at the same time as the measure.
+The two measures are positively related (Pearson correlation 0.63 across 5,612 fund-years), but the equal-weighted reconstruction is systematically higher—it produces a cloud that lies mostly above the 45-degree line—because the equal-weighted average overweights small positions relative to the value-weighted fund measure. This is not an alternative measure we would put in a regression; it is evidence that the aggregation weights matter. (A regression using the equal-weighted measure gives a positive overall coefficient of 2.08, t = 3.12 with fund-clustered standard errors, so the direction of the economic relationship survives, but the level does not.) The comparison makes a clear design point for the English phase: store the holdings weights, the stock-to-firm mapping, and the firm-year score together, and write the aggregation code at the same time as the measure.
 
 ## Migrating to English corporate text (January iteration — TO BE COMPLETED)
 
