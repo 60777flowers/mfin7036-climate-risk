@@ -23,7 +23,7 @@ Figure 1 summarises the measurement chain we are testing. Firm-level exposure is
 
 *Figure 1. From annual-report text to fund performance. This first post covers the text-identification layer and fund-year panel construction; our second post moves to performance regressions, inference checks, and the English corpus.*
 
-Because the public bundle already ships firm-level scores, it would have been easy to skip the text layer altogether during the pilot. We deliberately wrote our own scoring function anyway, since applying a dictionary reproducibly to raw text is the exact component we must own when moving to English filings. The snippet below parses the five lists in the dictionary, registers multi-word climate terms in `jieba` so they are not split apart during Chinese tokenization, and counts climate terms that appear within a 50-token window of a general risk word:
+In this pilot stage we deliberately reuse the published Chinese dictionary rather than retraining a Chinese Word2Vec model from scratch: because our final project must run on English text, our goal here is to validate the scoring mechanics and downstream panel pipeline first, and save custom dictionary construction and embedding expansion for the English corpus. Even though the public bundle already ships firm-level scores, we still wrote our own scoring function, since applying a dictionary reproducibly to raw text is the exact component we must own when moving to English filings. The snippet below parses the five lists in the dictionary, registers multi-word climate terms in `jieba` so they are not split apart during Chinese tokenization, and counts climate terms that appear within a 50-token window of a general risk word:
 
 ```python
 import re
