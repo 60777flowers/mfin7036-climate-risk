@@ -2,10 +2,10 @@
 Title: Mapping Climate Risk from Chinese Annual Reports to Fund Portfolios
 Date: 2026-12-20 17:00
 Category: Reflective Report
-Tags: Group ClimateAlpha
+Tags: Group7
 ---
 
-By Group "ClimateAlpha"
+By Group7
 
 *This is our first reflective blog post for the MFIN7036 project. Rather than summarizing a finished paper, it documents how our group built and stress-tested the first half of our pipeline: turning annual-report text into firm-level climate scores, debugging a deceptively messy fund-year panel, and checking whether the cleaned attention series behaves sensibly over time. Econometric inference, holdings-weight diagnostics, and our migration to English-language corporate text follow in our second post.*
 
@@ -19,7 +19,7 @@ Because our final MFIN7036 project must use English-language text, our first ins
 
 Figure 1 summarises the measurement chain we are testing. Firm-level exposure is a word share: climate-risk terms in an annual report divided by total Chinese words. The reference dictionary separates three channels—acute physical (180 terms), chronic physical (228 terms), and transition risk (513 terms)—built from seed words and Word2Vec (Mikolov et al., 2013) with manual review (921 validated terms in total; Yang & An, 2026). Fund-level attention is then a holdings-weighted average of those firm scores across a fund's top-ten holdings.
 
-![The measurement chain from annual-report text to fund performance]({static}/images/ClimateAlpha_01_pipeline.png)
+![The measurement chain from annual-report text to fund performance]({static}/images/Group7_01_pipeline.png)
 
 *Figure 1. From annual-report text to fund performance. This first post covers the text-identification layer and fund-year panel construction; our second post moves to performance regressions, inference checks, and the English corpus.*
 
@@ -73,7 +73,7 @@ On our first attempt, merging the attention workbooks with the performance panel
 
 Rather than fixing the spreadsheets by hand in Excel (which breaks reproducibility the moment someone clones the repo), we encoded the check directly in `analysis/blog_analysis.py`: for each year from 2013 to 2023, `load_attention` scans all matching column candidates, selects the copy with the highest non-missing count, melts the result to `(Code, Year, CCE)`, and coerces values to numeric before merging. After requiring a Carhart alpha and complete controls, the panel contains 2,805 fund-year observations across 437 funds, and 2,799 observations after merging attention (growing from 36 fund-years in 2013 to 437 in 2023 as more funds accumulate the return history needed for factor-model estimation).
 
-![Sample construction funnel]({static}/images/ClimateAlpha_01_sample-funnel.png)
+![Sample construction funnel]({static}/images/Group7_01_sample-funnel.png)
 
 *Figure 2. From the fund-year panel to the estimation sample.*
 
@@ -81,7 +81,7 @@ Rather than fixing the spreadsheets by hand in Excel (which breaks reproducibili
 
 Before touching any regression, we plotted mean fund-level attention by year in the estimation sample (Figure 3) as a sanity check on the cleaned panel. Overall attention rises steadily from 2.6% of words in 2013 to 6.2% in 2023, driven primarily by transition risk. Acute physical attention behaves very differently: it peaks at 1.3% in 2020 and falls back toward 0.1% by 2022–2023.
 
-![Average fund-level climate attention by year]({static}/images/ClimateAlpha_01_cce-trends.png)
+![Average fund-level climate attention by year]({static}/images/Group7_01_cce-trends.png)
 
 *Figure 3. Mean fund-level attention in the estimation sample, decomposed into acute physical, chronic physical, and transition risk. The black line is the overall measure; the components are stacked.*
 
