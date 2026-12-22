@@ -2,11 +2,11 @@
 Title: Inference, Holdings Weights, and Migrating Climate Risk to English Filings
 Date: 2027-01-17 17:00
 Category: Reflective Report
-Tags: Group ClimateAlpha
+Tags: Group7
 Status: draft
 ---
 
-By Group "ClimateAlpha"
+By Group7
 
 *This is our second blog post for the MFIN7036 project (working draft — remove `Status: draft` before final submission). In our first post we built the text-scoring code and cleaned the fund-year climate-attention panel from the Chinese pilot. Here we test what happens when that signal enters a Carhart-alpha regression, examine how standard-error clustering and holdings weights reshape the conclusion, and document how those lessons guided our migration to English-language corporate text.*
 
