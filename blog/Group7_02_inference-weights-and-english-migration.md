@@ -56,7 +56,7 @@ The default `PanelOLS` covariance assumes independent errors. With 437 funds and
 
 The acute result survives: its t-statistic falls from 3.33 to 3.03 (p = 0.002). Overall attention falls from t = 2.74 to 1.76 (p = 0.078), transition attention from 2.55 to 1.61 (p = 0.107), and chronic attention from 0.77 to 0.69 (p = 0.492). In economic terms, a one-standard-deviation increase in acute attention—0.58 percentage points—is associated with about 0.14 percentage points of higher annual Carhart alpha, and the clustered 95% confidence interval excludes zero. For overall and transition attention, the confidence intervals include zero once the standard errors are clustered. Figure 1 shows both the economic magnitude and the change in precision.
 
-![Economic magnitude and inference sensitivity]({static}/images/ClimateAlpha_02_inference.png)
+![Economic magnitude and inference sensitivity]({static}/images/Group7_02_inference.png)
 
 *Figure 1. Left: implied change in annual Carhart alpha for a one-standard-deviation increase in attention, with fund-clustered 95% confidence intervals. Right: t-statistics under the default and fund-clustered standard errors.*
 
@@ -66,7 +66,7 @@ We do not read this as a rejection of the earlier finding. A headline result can
 
 The fund-level attention variable is not directly observed: it is a holdings-weighted average of the firm-level scores. The public bundle gives us the top-ten stock identifiers for each fund-year and the firm-year scores, so we can construct an alternative fund-level measure directly from holdings. As a diagnostic, we took the holdings-based route—for each fund-year, look up the ten stocks' firm scores and average them with equal weights—and compared the result with the fund-level attention file.
 
-![Fund-level attention vs. a holdings-based reconstruction]({static}/images/ClimateAlpha_02_aggregation-check.png)
+![Fund-level attention vs. a holdings-based reconstruction]({static}/images/Group7_02_aggregation-check.png)
 
 *Figure 2. Fund-level attention versus an equal-weighted reconstruction from the top-ten holdings and firm-level scores. The dashed line is the 45-degree line.*
 
